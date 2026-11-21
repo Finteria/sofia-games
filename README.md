@@ -40,8 +40,8 @@ The letters game talks with a computer voice (Microsoft neural voices: Latvian E
 `server/voices.py` (Python, standard library only) stores the recordings, and Caddy proxies `/api/*` to it. Anyone can listen, but saving, deleting and restoring need the family code. Data lives outside the repo: `current/<key>.<ext>`, `history/<key>/` (the last 30 older takes per clip) and `family-key.txt`.
 
 ```
-docker network create sofia && docker network connect sofia <caddy container>
-docker run -d --name sofia-voices --restart unless-stopped --network sofia --user 1000:1000 \
+# the edge proxy (~/edge, see ~/edge/README.md) reaches it on the docker network "web"
+docker run -d --name sofia-voices --restart unless-stopped --network web --user 1000:1000 \
   -v $PWD/server:/app:ro -v ~/sofia-voices:/data python:3.12-alpine python /app/voices.py
 ```
 
